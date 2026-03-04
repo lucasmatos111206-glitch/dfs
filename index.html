@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0a0a0a">
+<meta name="color-scheme" content="dark">
+<title>Plan d'Action Personnalisé — Arthur</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --border: rgba(255,255,255,0.07);
+    --gold: #c9a84c;
+    --gold2: #e8c97a;
+    --text: #e8e4dd;
+    --muted: #7a7570;
+    --accent: rgba(201,168,76,0.12);
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; background-color: #0a0a0a; }
+  body { background-color: #0a0a0a; color: var(--text); font-family: 'DM Sans', sans-serif; font-weight: 300; line-height: 1.7; overflow-x: hidden; -webkit-tap-highlight-color: transparent; }
+
+  body::before { content: ''; position: fixed; inset: 0; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E"); pointer-events: none; z-index: 9999; opacity: 0.4; }
+
+  .hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 80px 24px 60px; position: relative; overflow: hidden; background-color: #0a0a0a; }
+  .hero::before { content: ''; position: absolute; top: -20%; right: -10%; width: 600px; height: 600px; background: radial-gradient(circle, rgba(201,168,76,0.08) 0%, transparent 70%); pointer-events: none; }
+
+  .hero-label { font-size: 11px; font-weight: 500; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); margin-bottom: 32px; opacity: 0; animation: fadeUp 0.8s ease forwards 0.2s; }
+  .hero-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(48px, 10vw, 88px); font-weight: 300; line-height: 1.05; letter-spacing: -0.02em; margin-bottom: 8px; opacity: 0; animation: fadeUp 0.8s ease forwards 0.4s; }
+  .hero-title em { font-style: italic; color: var(--gold); }
+  .hero-name { font-family: 'Cormorant Garamond', serif; font-size: clamp(48px, 10vw, 88px); font-weight: 600; line-height: 1.05; letter-spacing: -0.02em; color: var(--gold2); margin-bottom: 40px; opacity: 0; animation: fadeUp 0.8s ease forwards 0.5s; }
+  .hero-sub { font-size: 15px; color: var(--muted); max-width: 480px; line-height: 1.8; border-left: 1px solid var(--gold); padding-left: 20px; opacity: 0; animation: fadeUp 0.8s ease forwards 0.7s; }
+  .hero-date { margin-top: 48px; font-size: 11px; letter-spacing: 0.15em; color: var(--muted); text-transform: uppercase; opacity: 0; animation: fadeUp 0.8s ease forwards 0.9s; }
+
+  .scroll-hint { position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px; opacity: 0; animation: fadeUp 0.8s ease forwards 1.2s; }
+  .scroll-hint span { font-size: 10px; letter-spacing: 0.2em; color: var(--muted); text-transform: uppercase; }
+  .scroll-line { width: 1px; height: 40px; background: linear-gradient(to bottom, var(--gold), transparent); animation: scrollLine 2s ease-in-out infinite; }
+  @keyframes scrollLine { 0%, 100% { opacity: 0.3; } 50% { opacity: 1; } }
+
+  section { padding: 80px 24px; max-width: 720px; margin: 0 auto; background-color: #0a0a0a; }
+  .section-label { font-size: 10px; font-weight: 500; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
+  .section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(28px, 5vw, 42px); font-weight: 300; line-height: 1.2; margin-bottom: 40px; letter-spacing: -0.01em; }
+  .section-title em { font-style: italic; color: var(--gold); }
+  .divider { width: 100%; height: 1px; background-color: rgba(255,255,255,0.07); }
+
+  .bilan-grid { display: grid; gap: 1px; background: var(--border); border: 1px solid var(--border); }
+  .bilan-item { background-color: #111111; padding: 24px; transition: background 0.3s; }
+  .bilan-item:hover { background-color: #161616; }
+  .bilan-item .label { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }
+  .bilan-item p { font-size: 14px; color: var(--text); line-height: 1.7; opacity: 0.85; }
+
+  .obstacles-list { display: flex; flex-direction: column; gap: 1px; background: var(--border); }
+  .obstacle { background-color: #111111; padding: 28px 24px; display: grid; grid-template-columns: 48px 1fr; gap: 20px; align-items: start; transition: background 0.3s; cursor: default; }
+  .obstacle:hover { background-color: #161616; }
+  .obstacle-num { font-family: 'Cormorant Garamond', serif; font-size: 36px; font-weight: 300; color: rgba(201,168,76,0.25); line-height: 1; padding-top: 2px; transition: color 0.3s; }
+  .obstacle:hover .obstacle-num { color: var(--gold); }
+  .obstacle-title { font-size: 13px; font-weight: 500; letter-spacing: 0.05em; margin-bottom: 8px; color: var(--text); }
+  .obstacle-desc { font-size: 13px; color: var(--muted); line-height: 1.7; }
+
+  .axes-grid { display: flex; flex-direction: column; gap: 16px; }
+  .axe-card { border: 1px solid var(--border); background-color: #111111; padding: 28px; position: relative; overflow: hidden; transition: border-color 0.3s, background 0.3s; }
+  .axe-card::before { content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 100%; background: var(--gold); transform: scaleY(0); transform-origin: bottom; transition: transform 0.4s ease; }
+  .axe-card:hover { border-color: rgba(201,168,76,0.3); background-color: #161616; }
+  .axe-card:hover::before { transform: scaleY(1); }
+  .axe-num { font-size: 10px; letter-spacing: 0.3em; color: var(--gold); text-transform: uppercase; margin-bottom: 10px; }
+  .axe-title { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 400; margin-bottom: 16px; line-height: 1.3; }
+  .axe-body { font-size: 13px; color: var(--muted); line-height: 1.7; }
+
+  .plan-steps { display: flex; flex-direction: column; }
+  .plan-step { padding: 24px 0; border-bottom: 1px solid var(--border); }
+  .plan-step:last-child { border-bottom: none; }
+  .step-header { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 10px; }
+  .step-icon { width: 36px; height: 36px; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 14px; }
+  .step-title { font-size: 14px; font-weight: 500; padding-top: 8px; }
+  .step-body { font-size: 13px; color: var(--muted); line-height: 1.7; padding-left: 52px; }
+  .step-tag { display: inline-block; margin-left: 52px; margin-top: 8px; font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); background: var(--accent); padding: 4px 10px; }
+
+  .calorie-box { background-color: #111111; border: 1px solid var(--border); padding: 32px 28px; margin-top: 40px; }
+  .calorie-box-title { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 20px; }
+  .calorie-row { display: flex; justify-content: space-between; align-items: baseline; padding: 12px 0; border-bottom: 1px solid var(--border); }
+  .calorie-row:last-child { border-bottom: none; }
+  .calorie-label { font-size: 13px; color: var(--muted); }
+  .calorie-value { font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 300; color: var(--gold2); }
+  .calorie-sub { font-size: 11px; color: var(--muted); margin-top: 12px; line-height: 1.6; }
+
+  .diff-section { background-color: #111111; padding: 80px 24px; }
+  .diff-inner { max-width: 720px; margin: 0 auto; background-color: #111111; }
+
+  .next-section { padding: 100px 24px; text-align: center; max-width: 600px; margin: 0 auto; }
+  .next-icon { width: 64px; height: 64px; border: 1px solid rgba(201,168,76,0.3); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 32px; font-size: 22px; }
+  .next-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(28px, 5vw, 40px); font-weight: 300; margin-bottom: 24px; line-height: 1.2; }
+  .next-body { font-size: 14px; color: var(--muted); line-height: 1.8; }
+
+  footer { background-color: #0a0a0a; border-top: 1px solid var(--border); padding: 40px 24px; text-align: center; font-size: 11px; letter-spacing: 0.1em; color: var(--muted); }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 600px) {
+    html, body { background-color: #0a0a0a; }
+    section { padding: 60px 20px; background-color: #0a0a0a; }
+    .hero { padding: 100px 20px 60px; background-color: #0a0a0a; }
+    .diff-section { padding: 60px 20px; background-color: #111111; }
+    .diff-inner { background-color: #111111; }
+    .axe-card { padding: 22px 18px; background-color: #111111; }
+    .bilan-item { padding: 20px 18px; background-color: #111111; }
+    .obstacle { padding: 22px 18px; grid-template-columns: 36px 1fr; gap: 14px; background-color: #111111; }
+    .obstacle-num { font-size: 28px; }
+    .step-body { padding-left: 0; margin-top: 8px; }
+    .step-tag { margin-left: 0; }
+    .plan-step { padding: 20px 0; }
+    .calorie-box { padding: 22px 18px; }
+    .next-section { padding: 70px 20px; background-color: #0a0a0a; }
+    footer { background-color: #0a0a0a; }
+  }
+  @media (prefers-color-scheme: dark) { html, body { background-color: #0a0a0a; } }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-label">Bilan · Appel R1 · 4 Mars 2025</div>
+  <div class="hero-title">Plan d'action <em>personnalisé</em></div>
+  <div class="hero-name">Arthur</div>
+  <p class="hero-sub">Tu veux être massif et sec. Ce plan te dit exactement dans quel ordre attaquer ça — et pourquoi ce que tu fais en ce moment ne t'y amènera pas.</p>
+  <div class="hero-date">Confidentiel · Document personnalisé</div>
+  <div class="scroll-hint"><span>Explorer</span><div class="scroll-line"></div></div>
+</div>
+
+<div class="divider"></div>
+
+<!-- 01 -->
+<section class="reveal">
+  <div class="section-label">01 — Là où tu en es</div>
+  <h2 class="section-title">Ce qui fonctionne — et ce qui <em>coince</em></h2>
+
+  <div class="bilan-grid">
+    <div class="bilan-item">
+      <div class="label">Le bon point</div>
+      <p>Tu es passé de 92-95 kg à 90 kg sans même vraiment structurer ta nutrition. Ton corps répond bien. Tu manges relativement propre (poulet, riz, légumes) et tu as l'envie de changer les choses maintenant, pas plus tard.</p>
+    </div>
+    <div class="bilan-item">
+      <div class="label">L'objectif réel</div>
+      <p>Être massif ET sec — pas juste gros, pas juste mince. Ce physique-là demande une stratégie précise : d'abord nettoyer le gras résiduel, ensuite construire de la masse proprement. Faire les deux en même temps sans méthode, ça produit des résultats dans aucun des deux sens.</p>
+    </div>
+    <div class="bilan-item">
+      <div class="label">Le problème aujourd'hui</div>
+      <p>Tu prends des conseils partout — TikTok, tes potes, des tutos — mais rien n'est connecté. Des exercices trop avancés pour ton niveau actuel, pas de nutrition structurée, pas de logique de progression. Tu travailles mais sans direction claire.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- 02 -->
+<section class="reveal">
+  <div class="section-label">02 — Ce qui bloque</div>
+  <h2 class="section-title">Pourquoi les abdos <em>ne sortent pas</em></h2>
+
+  <div class="obstacles-list">
+
+    <div class="obstacle">
+      <div class="obstacle-num">1</div>
+      <div>
+        <div class="obstacle-title">Il reste du gras — les crunchs n'y changeront rien</div>
+        <p class="obstacle-desc">Les abdos existent déjà. Ils sont juste cachés sous une couche de gras que seul un déficit calorique peut éliminer. Faire des crunchs, des planches et des abdos en tout genre ne brûle pas le gras localement — ça ne fonctionne pas comme ça. Tant que le gras est là, les abdos resteront invisibles, peu importe le nombre de répétitions.</p>
+      </div>
+    </div>
+
+    <div class="obstacle">
+      <div class="obstacle-num">2</div>
+      <div>
+        <div class="obstacle-title">Les tractions tous les jours — le muscle ne récupère jamais</div>
+        <p class="obstacle-desc">Travailler un muscle chaque jour sans repos l'empêche de se reconstruire. La croissance musculaire se passe pendant la récupération, pas pendant l'effort. À 90 kg, les tractions sont aussi un problème de force relative — c'est un poids très lourd à tirer. La solution : tirage vertical à la machine pour construire la force du grand dorsal, puis réintégrer les tractions progressivement.</p>
+      </div>
+    </div>
+
+    <div class="obstacle">
+      <div class="obstacle-num">3</div>
+      <div>
+        <div class="obstacle-title">Aucun repère calorique — impossible de savoir ce qui se passe</div>
+        <p class="obstacle-desc">Tu manges "pas mal" — mais en grande quantité à la cantine, sans savoir combien. Ce chiffre est pourtant la clé de tout : il détermine si tu perds du gras, si tu prends de la masse, ou si tu tournes en rond. Sans lui, chaque semaine ressemble à la précédente sans comprendre pourquoi.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- 03 — STRATÉGIE -->
+<section class="reveal">
+  <div class="section-label">03 — La stratégie</div>
+  <h2 class="section-title">Dans quel <em>ordre</em> attaquer</h2>
+
+  <div class="axes-grid">
+
+    <div class="axe-card">
+      <div class="axe-num">Étape 01</div>
+      <div class="axe-title">Petite sèche d'abord — éliminer le gras résiduel</div>
+      <div class="axe-body">Puisque l'objectif final c'est d'être sec et massif, commencer par une prise de masse alors qu'il reste du gras te fera prendre davantage de gras en priorité. Une petite sèche de 6 à 8 semaines — déficit modéré, entraînement maintenu — nettoie la base. À partir de là, chaque kilo de masse pris sera visible.</div>
+    </div>
+
+    <div class="axe-card">
+      <div class="axe-num">Étape 02</div>
+      <div class="axe-title">Prise de masse propre — surplus contrôlé</div>
+      <div class="axe-body">Une fois la base plus sèche, prise de masse avec un surplus calorique faible et précis (200-300 kcal au-dessus du maintien). L'objectif : construire du muscle sans reprendre le gras éliminé. Ça demande un suivi du poids semaine par semaine pour ajuster dès que la prise de gras commence à dépasser la prise musculaire.</div>
+    </div>
+
+    <div class="axe-card">
+      <div class="axe-num">Étape 03</div>
+      <div class="axe-title">Restructurer l'entraînement autour de la progression</div>
+      <div class="axe-body">Arrêter de copier des exercices au hasard. Construire un programme full body 2 fois par semaine comme tu l'as déjà commencé — mais avec une logique de progression des charges. Chaque semaine, l'objectif est de faire mieux que la semaine précédente sur au moins un exercice. C'est ça qui force le muscle à croître.</div>
+    </div>
+
+  </div>
+
+  <!-- BLOC CALORIES -->
+  <div class="calorie-box">
+    <div class="calorie-box-title">Comment calculer ton maintien et ton déficit</div>
+    <div class="calorie-row">
+      <span class="calorie-label">Étape 1 — Tracker 7 jours sans rien changer</span>
+      <span class="calorie-value" style="font-size:16px; color: var(--gold);">MyFitnessPal</span>
+    </div>
+    <div class="calorie-row">
+      <span class="calorie-label">Étape 2 — Peser chaque matin à jeun</span>
+      <span class="calorie-value" style="font-size:16px; color: var(--gold);">Moyenne hebdo</span>
+    </div>
+    <div class="calorie-row">
+      <span class="calorie-label">Étape 3 — Lire le résultat</span>
+      <span class="calorie-value" style="font-size:16px; color: var(--gold);">Ajuster</span>
+    </div>
+    <p class="calorie-sub" style="margin-top: 20px; font-size: 13px; line-height: 1.8;">
+      <strong style="color: var(--text); display: block; margin-bottom: 8px;">La logique :</strong>
+      Tu manges normalement pendant 7 jours en trackant tout sur MyFitnessPal. Tu te pèses chaque matin. En fin de semaine, tu calcules la moyenne de tes calories quotidiennes et la moyenne de ton poids.<br><br>
+      — Si ton poids est stable → ces calories = ton <strong style="color: var(--gold2);">maintien réel</strong>.<br>
+      — Si tu as pris du poids → tu es au-dessus du maintien.<br>
+      — Si tu as perdu → tu es déjà en déficit.<br><br>
+      <strong style="color: var(--text); display: block; margin-bottom: 8px;">Pour la sèche :</strong>
+      Une fois ton maintien trouvé, tu retires <strong style="color: var(--gold2);">300 à 400 kcal</strong> par jour. Pas plus — sinon tu perds du muscle avec le gras. Tu te repèses semaine après semaine : si tu perds 300-500g par semaine, le déficit est bon. Si tu ne perds rien, tu baisses encore de 100 kcal. Si tu perds plus d'1 kg, tu remontes un peu.
+    </p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- 04 — ACTIONS -->
+<section class="reveal">
+  <div class="section-label">04 — Actions</div>
+  <h2 class="section-title">Ce que tu fais <em>maintenant</em></h2>
+
+  <div class="plan-steps">
+
+    <div class="plan-step">
+      <div class="step-header">
+        <div class="step-icon">📱</div>
+        <div class="step-title">Installer MyFitnessPal et tracker 7 jours consécutifs</div>
+      </div>
+      <div class="step-body">Scanne ou entre manuellement ce que tu manges à la cantine et le soir. Pas besoin d'être parfait — l'objectif est de savoir dans quelle fourchette tu te situes. Cette donnée change tout pour calibrer la suite.</div>
+      <div class="step-tag">Dès aujourd'hui</div>
+    </div>
+
+    <div class="plan-step">
+      <div class="step-header">
+        <div class="step-icon">⚖️</div>
+        <div class="step-title">Te peser chaque matin à jeun — calculer la moyenne hebdo</div>
+      </div>
+      <div class="step-body">Pas la valeur du jour — la moyenne de la semaine. C'est elle qui te dit si tu es sur la bonne trajectoire. Une seule valeur ne veut rien dire à cause des variations d'eau et de digestion.</div>
+      <div class="step-tag">Chaque matin</div>
+    </div>
+
+    <div class="plan-step">
+      <div class="step-header">
+        <div class="step-icon">🏋️</div>
+        <div class="step-title">Remplacer les tractions quotidiennes par du tirage vertical</div>
+      </div>
+      <div class="step-body">À la machine ou à la poulie, 3 séries de 8-12 répétitions, 2 fois par semaine dans ton programme. Note les charges. Objectif : progresser chaque semaine. En 4-6 semaines, tu auras la force de base pour faire des vraies tractions propres.</div>
+      <div class="step-tag">Dès la prochaine séance</div>
+    </div>
+
+    <div class="plan-step">
+      <div class="step-header">
+        <div class="step-icon">🎯</div>
+        <div class="step-title">Viser 160 g de protéines par jour minimum</div>
+      </div>
+      <div class="step-body">Avec le poulet et les viandes que tu manges déjà, tu n'es probablement pas loin. Mais vérifie via MyFitnessPal. Les protéines protègent le muscle pendant la sèche — c'est ce qui fait que tu perds du gras et pas du muscle.</div>
+      <div class="step-tag">Priorité nutrition</div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- 05 -->
+<div class="diff-section reveal">
+  <div class="diff-inner">
+    <div class="section-label">05 — Ce qui change tout</div>
+    <h2 class="section-title">Conseils partout vs <em>méthode précise</em></h2>
+    <p style="font-size:14px; color: var(--muted); max-width: 560px; line-height: 1.8; margin-bottom: 32px;">TikTok, potes, tutos — tu as des infos en vrac. Le problème n'est pas le manque d'information. C'est que rien n'est ordonné, rien n'est calibré pour toi.</p>
+
+    <div style="display: grid; gap: 1px; background: var(--border);">
+      <div style="background-color: #161616; padding: 24px 20px;">
+        <div style="font-size: 12px; font-weight: 500; color: var(--gold2); margin-bottom: 8px;">Exercices trop avancés = démotivation</div>
+        <p style="font-size: 13px; color: var(--muted); line-height: 1.6;">Les dips lestés, les tractions strictes à 90 kg — ce n'est pas un manque de volonté si tu n'y arrives pas. Ce sont des exercices avancés qui demandent une base de force que tu n'as pas encore. Il faut progresser vers eux, pas commencer par eux.</p>
+      </div>
+      <div style="background-color: #161616; padding: 24px 20px;">
+        <div style="font-size: 12px; font-weight: 500; color: var(--gold2); margin-bottom: 8px;">Sans calories connues, tout le reste est du hasard</div>
+        <p style="font-size: 13px; color: var(--muted); line-height: 1.6;">Manger "bien" sans connaître tes apports, c'est conduire sans tableau de bord. Tu peux arriver quelque part par chance — mais tu ne sais pas comment reproduire ce qui a marché, ni corriger ce qui bloque.</p>
+      </div>
+      <div style="background-color: #161616; padding: 24px 20px;">
+        <div style="font-size: 12px; font-weight: 500; color: var(--gold2); margin-bottom: 8px;">L'ordre sèche → masse, ça change tout</div>
+        <p style="font-size: 13px; color: var(--muted); line-height: 1.6;">Commencer par la masse avec encore du gras = prendre du gras en priorité. Commencer par la sèche = construire sur une base propre. Chaque kilo de muscle pris après une sèche est visible immédiatement. Avant, il est caché.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- FIN -->
+<div style="background-color: #0a0a0a;">
+  <div class="next-section reveal">
+    <div class="next-icon">→</div>
+    <h2 class="next-title">Ce que tu fais <em>cette semaine</em></h2>
+    <p class="next-body">Une seule priorité : installer MyFitnessPal et tracker 7 jours. Pas besoin d'être parfait. Juste noter. À la fin de la semaine, tu auras le chiffre le plus important de toute ta progression — ton apport calorique réel. Tout le reste se calibre à partir de là.<br><br>Si à un moment tu sens que tu veux aller plus vite, que les ajustements deviennent plus complexes, ou que tu veux quelqu'un pour vérifier que tu fais les bonnes choses au bon moment — tu sais où me trouver.</p>
+  </div>
+</div>
+
+<footer>
+  Plan élaboré sur la base de l'échange du 4 mars 2025 · Arthur · Document confidentiel
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+  }, { threshold: 0.08 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
